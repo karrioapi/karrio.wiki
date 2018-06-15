@@ -8,11 +8,6 @@ Open mappers is an open source library with the mission of making such tasks as 
 
 -  [[Architecture]]
 -  [[Getting Started]]
--  **Domain** 
-   -  [[Client]]
-   -  [[Provider]]
-   -  [[Mapper]]
-   -  [[Entities]]
 -  **Mappers** 
    -  [[DHL]]
    -  [[Fedex]]
