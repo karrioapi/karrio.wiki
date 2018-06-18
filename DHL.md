@@ -1,6 +1,6 @@
 ## Client
 
-Config your client
+Configure your client
 ```python
 from open_mappers.mappers.dhl.dhl_client import  DHLClient
 
