@@ -12,76 +12,71 @@ dhlClient = DHLClient(
 )
 ```
 
-## Providers
+## Proxy
 
-Use the default provider
+Use the default proxy
 ```python
-from open_mappers.mappers.dhl.dhl_provider import initProvider
+from open_mappers.mappers.dhl.dhl_proxy import initProxy
 
-dhlProvider = initProvider(dhlClient)
+dhlProxy = initProxy(dhlClient)
 ```
-Create a custom provider
+Or create a custom proxy
 ```python
 from open_mappers.mappers.dhl.dhl_mapper import DHLMapper
-from open_mappers.mappers.dhl.dhl_provider import DHLProvider
+from open_mappers.mappers.dhl.dhl_provider import DHLProxy
 
 dhlMapper = DHLMapper(dhlClient)
-customProvider = DHLProvider(dhlClient, mapper)
-customProvider.name = "CustomProviderName"
+customProxy = DHLProvider(dhlClient, mapper)
+customProxy.name = "CustomProxyName"
 ```
 
 ## Quotes
 
-Use DHL mapper and providers to get quotes
+Use DHL mapper and proxy to get quotes
 
 ```python
-from open_mappers.domain.entities import createQuoteRequest, jsonify
+from open_mappers.domain.entities import Quotes, jsonify
 
 # json data
 
-shipper = {"Address": {"PostalCode":"H3N1S4", "CountryCode":"CA"}}
-recipient = {"Address": {"City":"Lome", "CountryCode":"TG"}}
-shipmentDetails = {"Packages": [{"Id":"1", "Height":3, "Lenght":10, "Width":3,"Weight":4.0}]}
+shipper = {"address": {"postal_code":"H3N1S4", "country_code":"CA"}}
+recipient = {"address": {"city":"Lome", "country_code":"TG"}}
+shipment_details = {"packages": [{"id":"1", "height":3, "lenght":10, "width":3,"weight":4.0}]}
 
-# create domain quote request object from json
-quoteRequest = createQuoteRequest(
-  Shipper=shipper,
-  Recipient=recipient,
-  ShipmentDetails=shipmentDetails
-)
+# create domain quote request payload from json
+payload = Quotes.create(shipper=shipper, recipient=recipient, shipment_details=shipment_details)
 
 # get DHL quote request xml object from payload 
-request = dhlProvider.mapper.quote_request(quoteRequest)
+request = dhlProxy.mapper.create_quote_request(payload)
 
 #request quotes from DHL servers using the provider
-response = dhlProvider.get_quotes(request)
+response = dhlProxy.get_quotes(request)
 
 #extract domain response from DHL quote response
-quotes = dhlProvider.mapper.quote_response(response)
+quotes = dhlProxy.mapper.create_quote_response(response)
 
 print(jsonify(quotes))
 # -->
 #[
-#    [ --> Quote list
+#    [
 #        {
-#            "BaseCharge": 195.32,
-#            "Discount": 0,
-#            "DutiesAndTaxes": 0,
-#            "ExtraCharges": [
+#            "base_charge": 195.32,
+#            "carrier": "DHL",
+#            "discount": 0,
+#            "duties_and_taxes": 0,
+#            "extra_charges": [
 #                {
-#                    "Name": "FUEL SURCHARGE",
-#                    "Value": 10.74
+#                    "name": "FUEL SURCHARGE",
+#                    "value": 12.7
 #                }
 #            ],
-#            "Provider": "DHL",
-#            "ServiceName": "EXPRESS WORLDWIDE DOC",
-#            "ServiceType": "TD",
-#            "TotalCharge": 206.06
+#            "service_name": "EXPRESS WORLDWIDE DOC",
+#            "service_type": "TD",
+#            "total_charge": 208.02
 #        }
 #    ],
-#    [] --> Error list
+#    []--> Error list
 #]
-
 ```
 
 ## Shipment
