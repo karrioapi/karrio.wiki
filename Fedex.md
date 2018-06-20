@@ -27,7 +27,7 @@ fedexProxy = init_proxy(fedexClient)
 Use FedEx mapper and proxy to get quotes
 
 ```python
-from open_mappers.domain.entities import Quotes, jsonify
+from open_mappers.domain.entities import Quote, jsonify
 
 # JSON data
 
@@ -36,7 +36,7 @@ recipient = {"address": {"city":"Lome", "country_code":"TG"}}
 shipment_details = {"packages": [{"id":"1", "height":3, "lenght":10, "width":3,"weight":4.0}]}
 
 # create domain quote request object from json
-payload = Quotes.create(shipper=shipper, recipient=recipient, shipment_details=shipment_details)
+payload = Quote.create(shipper=shipper, recipient=recipient, shipment_details=shipment_details)
 
 # get Fedex quote request xml object from payload 
 request = fedexProxy.mapper.create_quote_request(payload)
@@ -45,7 +45,7 @@ request = fedexProxy.mapper.create_quote_request(payload)
 response = fedexProxy.get_quotes(request)
 
 # extract domain response from Fedex quote response
-quotes = fedexProxy.mapper.create_quote_response(response)
+quotes = fedexProxy.mapper.parse_quote_response(response)
 
 print(jsonify(quotes))
 # -->
