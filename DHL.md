@@ -35,7 +35,7 @@ customProxy.name = "CustomProxyName"
 Use DHL mapper and proxy to get quotes
 
 ```python
-from open_mappers.domain.entities import Quotes, jsonify
+from open_mappers.domain.entities import Quote, jsonify
 
 # json data
 
@@ -44,7 +44,7 @@ recipient = {"address": {"city":"Lome", "country_code":"TG"}}
 shipment_details = {"packages": [{"id":"1", "height":3, "lenght":10, "width":3,"weight":4.0}]}
 
 # create domain quote request payload from json
-payload = Quotes.create(shipper=shipper, recipient=recipient, shipment_details=shipment_details)
+payload = Quote.create(shipper=shipper, recipient=recipient, shipment_details=shipment_details)
 
 # get DHL quote request xml object from payload 
 request = dhlProxy.mapper.create_quote_request(payload)
@@ -53,7 +53,7 @@ request = dhlProxy.mapper.create_quote_request(payload)
 response = dhlProxy.get_quotes(request)
 
 #extract domain response from DHL quote response
-quotes = dhlProxy.mapper.create_quote_response(response)
+quotes = dhlProxy.mapper.parse_quote_response(response)
 
 print(jsonify(quotes))
 # -->
