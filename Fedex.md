@@ -17,9 +17,9 @@ fedexClient = FedexClient(
 
 Use the default proxy
 ```python
-from open_mappers.mappers.fedex.fedex_proxy import initProxy
+from open_mappers.mappers.fedex.fedex_proxy import init_proxy
 
-fedexProxy = initProxy(fedexClient)
+fedexProxy = init_proxy(fedexClient)
 ```
 
 ## Quotes (Rate)
