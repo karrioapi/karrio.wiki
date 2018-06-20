@@ -13,7 +13,7 @@ fedexClient = FedexClient(
 )
 ```
 
-## Providers
+## Proxy
 
 Use the default provider
 ```python
