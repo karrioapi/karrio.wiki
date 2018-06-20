@@ -15,42 +15,75 @@ fedexClient = FedexClient(
 
 ## Proxy
 
-Use the default provider
+Use the default proxy
 ```python
-from open_mappers.mappers.fedex.fedex_provider import initProvider
+from open_mappers.mappers.fedex.fedex_proxy import initProxy
 
-fedexProvider = initProvider(fedexClient)
+fedexProxy = initProxy(fedexClient)
 ```
 
 ## Quotes (Rate)
 
-Use Fedex mapper and providers to get quotes
+Use FedEx mapper and proxy to get quotes
 
 ```python
-from open_mappers.domain.entities import createQuoteRequest, jsonify
+from open_mappers.domain.entities import Quotes, jsonify
 
-# json data
+# JSON data
 
-shipper = {"Address": {"PostalCode":"H3N1S4", "CountryCode":"CA"}}
-recipient = {"Address": {"City":"Lome", "CountryCode":"TG"}}
-shipmentDetails = {"Packages": [{"Id":"1", "Height":3, "Lenght":10, "Width":3,"Weight":4.0}]}
+shipper = {"address": {"postal_code":"H3N1S4", "country_code":"CA"}}
+recipient = {"address": {"city":"Lome", "country_code":"TG"}}
+shipment_details = {"packages": [{"id":"1", "height":3, "lenght":10, "width":3,"weight":4.0}]}
 
 # create domain quote request object from json
-quoteRequest = createQuoteRequest(
-  Shipper=shipper,
-  Recipient=recipient,
-  ShipmentDetails=shipmentDetails
-)
+payload = Quotes.create(shipper=shipper, recipient=recipient, shipment_details=shipment_details)
 
 # get Fedex quote request xml object from payload 
-request = fedexProvider.mapper.quote_request(quoteRequest)
+request = fedexProxy.mapper.create_quote_request(payload)
 
-# request quotes from Fedex servers using the provider
-response = fedexProvider.get_quotes(request)
+# request quotes from Fedex servers using the proxy
+response = fedexProxy.get_quotes(request)
 
 # extract domain response from Fedex quote response
-quotes = fedexProvider.mapper.quote_response(response)
+quotes = fedexProxy.mapper.create_quote_response(response)
 
+print(jsonify(quotes))
+# -->
+#[
+#    [
+#        {
+#            "base_charge": 230.49,
+#            "carrier": "Fedex",
+#            "discount": 0.0,
+#            "duties_and_taxes": 0.0,
+#            "extra_charges": [
+#                {
+#                    "name": "FUEL",
+#                    "value": 9.22
+#                }
+#            ],
+#            "service_name": "INTERNATIONAL_PRIORITY",
+#            "service_type": "PAYOR_ACCOUNT_SHIPMENT",
+#            "total_charge": 239.71
+#        },
+#        {
+#            "base_charge": 207.47,
+#            "carrier": "Fedex",
+#            "discount": 0.0,
+#            "duties_and_taxes": 0.0,
+#            "extra_charges": [
+#                {
+#                    "name": "FUEL",
+#                    "value": 8.3
+#                }
+#            ],
+#            "service_name": "INTERNATIONAL_ECONOMY",
+#            "service_type": "PAYOR_ACCOUNT_SHIPMENT",
+#            "total_charge": 215.77
+#        }
+#    ],
+#    []
+#]
 ```
 
 ## Shipment
