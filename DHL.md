@@ -16,9 +16,9 @@ dhlClient = DHLClient(
 
 Use the default proxy
 ```python
-from open_mappers.mappers.dhl.dhl_proxy import initProxy
+from open_mappers.mappers.dhl.dhl_proxy import init_proxy
 
-dhlProxy = initProxy(dhlClient)
+dhlProxy = init_proxy(dhlClient)
 ```
 Or create a custom proxy
 ```python
