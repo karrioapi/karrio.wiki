@@ -2,7 +2,7 @@
 
 Config your client
 ```python
-from open_mappers.mappers.fedex.fedex_client import  FedexClient
+from openship.mappers.fedex.fedex_client import  FedexClient
 
 fedexClient = FedexClient(
   "https://wsbeta.fedex.com:443/web-services",
@@ -17,7 +17,7 @@ fedexClient = FedexClient(
 
 Use the default proxy
 ```python
-from open_mappers.mappers.fedex.fedex_proxy import init_proxy
+from openship.mappers.fedex.fedex_proxy import init_proxy
 
 fedexProxy = init_proxy(fedexClient)
 ```
@@ -27,7 +27,7 @@ fedexProxy = init_proxy(fedexClient)
 Use FedEx mapper and proxy to get quotes
 
 ```python
-from open_mappers.domain.entities import Quote, jsonify
+from openship.domain.entities import Quote, jsonify
 
 # JSON data
 
