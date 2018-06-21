@@ -78,12 +78,3 @@ print(jsonify(quotes))
 #    []--> Error list
 #]
 ```
-
-## Shipment
-TODO
-
-## Booking
-TODO
-
-## Tracking
-TODO
