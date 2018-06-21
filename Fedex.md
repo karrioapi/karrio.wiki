@@ -85,12 +85,3 @@ print(jsonify(quotes))
 #    []
 #]
 ```
-
-## Shipment
-TODO
-
-## Booking
-TODO
-
-## Tracking
-TODO
