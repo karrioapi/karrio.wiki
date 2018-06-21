@@ -26,7 +26,7 @@ from openship.mappers.dhl.dhl_mapper import DHLMapper
 from openship.mappers.dhl.dhl_provider import DHLProxy
 
 dhlMapper = DHLMapper(dhlClient)
-customProxy = DHLProvider(dhlClient, mapper)
+customProxy = DHLProvider(dhlClient, dhlMapper)
 customProxy.name = "CustomProxyName"
 ```
 
