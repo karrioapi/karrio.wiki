@@ -1,7 +1,7 @@
 ## Domain
 
 * Client
-* Provider
 * Mapper
+* Proxy
 
 ### Entities
