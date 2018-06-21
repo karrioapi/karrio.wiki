@@ -20,4 +20,4 @@ Anyone and everyone is welcome to contribute.
 
 
 ## Licensing
-Please see [LICENSE](https://github.com/OpenShip/open-mappers/blob/master/LICENSE) for licensing details.
+Please see [LICENSE](https://github.com/OpenShip/openship/blob/master/LICENSE) for licensing details.
