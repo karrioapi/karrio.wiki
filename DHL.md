@@ -16,17 +16,16 @@ dhlClient = DHLClient(
 
 Use the default proxy
 ```python
-from openship.mappers.dhl.dhl_proxy import init_proxy
+from openship.mappers.dhl.dhl_proxy import DHLProxy
 
-dhlProxy = init_proxy(dhlClient)
+dhlProxy = DHLProxy(dhlClient)
 ```
-Or create a custom proxy
+Or create a proxy with a custom mapper
 ```python
 from openship.mappers.dhl.dhl_mapper import DHLMapper
-from openship.mappers.dhl.dhl_provider import DHLProxy
 
 dhlMapper = DHLMapper(dhlClient)
-customProxy = DHLProxy(dhlClient, dhlMapper, "CustomProxyName")
+customProxy = DHLProxy(dhlClient, dhlMapper)
 ```
 
 ## Quotes
@@ -34,7 +33,7 @@ customProxy = DHLProxy(dhlClient, dhlMapper, "CustomProxyName")
 Use DHL mapper and proxy to get quotes
 
 ```python
-from openship.domain.entities import Quote, jsonify
+from openship.domain.entities import Quote
 
 # json data
 
