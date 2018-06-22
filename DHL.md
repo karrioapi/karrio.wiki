@@ -34,6 +34,7 @@ Use DHL mapper and proxy to get quotes
 
 ```python
 from openship.domain.entities import Quote
+from gds_helpers import jsonify
 
 # json data
 
