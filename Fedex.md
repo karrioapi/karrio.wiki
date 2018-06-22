@@ -17,9 +17,9 @@ fedexClient = FedexClient(
 
 Use the default proxy
 ```python
-from openship.mappers.fedex.fedex_proxy import init_proxy
+from openship.mappers.fedex.fedex_proxy import FedexProxy
 
-fedexProxy = init_proxy(fedexClient)
+fedexProxy = FedexProxy(fedexClient)
 ```
 
 ## Quotes (Rate)
@@ -27,7 +27,8 @@ fedexProxy = init_proxy(fedexClient)
 Use FedEx mapper and proxy to get quotes
 
 ```python
-from openship.domain.entities import Quote, jsonify
+from openship.domain.entities import Quote
+from gds_helpers import jsonify
 
 # JSON data
 
@@ -49,39 +50,49 @@ quotes = fedexProxy.mapper.parse_quote_response(response)
 
 print(jsonify(quotes))
 # -->
-#[
-#    [
-#        {
-#            "base_charge": 230.49,
-#            "carrier": "Fedex",
-#            "discount": 0.0,
-#            "duties_and_taxes": 0.0,
-#            "extra_charges": [
-#                {
-#                    "name": "FUEL",
-#                    "value": 9.22
-#                }
-#            ],
-#            "service_name": "INTERNATIONAL_PRIORITY",
-#            "service_type": "PAYOR_ACCOUNT_SHIPMENT",
-#            "total_charge": 239.71
-#        },
-#        {
-#            "base_charge": 207.47,
-#            "carrier": "Fedex",
-#            "discount": 0.0,
-#            "duties_and_taxes": 0.0,
-#            "extra_charges": [
-#                {
-#                    "name": "FUEL",
-#                    "value": 8.3
-#                }
-#            ],
-#            "service_name": "INTERNATIONAL_ECONOMY",
-#            "service_type": "PAYOR_ACCOUNT_SHIPMENT",
-#            "total_charge": 215.77
-#        }
-#    ],
-#    []
-#]
+'''
+[
+    [
+        {
+            "base_charge": 230.49,
+            "carrier": "Fedex",
+            "delivery_date": null,
+            "delivery_time": null,
+            "discount": 0.0,
+            "duties_and_taxes": 0.0,
+            "extra_charges": [
+                {
+                    "name": "FUEL",
+                    "value": 9.22
+                }
+            ],
+            "pickup_date": null,
+            "pickup_time": null,
+            "service_name": "INTERNATIONAL_PRIORITY",
+            "service_type": "PAYOR_ACCOUNT_SHIPMENT",
+            "total_charge": 239.71
+        },
+        {
+            "base_charge": 207.47,
+            "carrier": "Fedex",
+            "delivery_date": null,
+            "delivery_time": null,
+            "discount": 0.0,
+            "duties_and_taxes": 0.0,
+            "extra_charges": [
+                {
+                    "name": "FUEL",
+                    "value": 8.3
+                }
+            ],
+            "pickup_date": null,
+            "pickup_time": null,
+            "service_name": "INTERNATIONAL_ECONOMY",
+            "service_type": "PAYOR_ACCOUNT_SHIPMENT",
+            "total_charge": 215.77
+        }
+    ],
+    []
+]
+'''
 ```
