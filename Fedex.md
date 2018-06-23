@@ -2,7 +2,7 @@
 
 Config your client
 ```python
-from openship.mappers.fedex.fedex_client import  FedexClient
+from openship.mappers.fedex import  FedexClient
 
 fedexClient = FedexClient(
   "https://wsbeta.fedex.com:443/web-services",
@@ -17,7 +17,7 @@ fedexClient = FedexClient(
 
 Use the default proxy
 ```python
-from openship.mappers.fedex.fedex_proxy import FedexProxy
+from openship.mappers.fedex import FedexProxy
 
 fedexProxy = FedexProxy(fedexClient)
 ```
