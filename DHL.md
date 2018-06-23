@@ -8,7 +8,8 @@ dhlClient = DHLClient(
   "https://xmlpi-ea.dhl.com/XMLShippingServlet",
   "YOUR_DHL_SITE_ID",
   "YOUR_DHL_SITE_PASSWORD",
-  "YOUR_DHL_ACCOUNT_NUMBER"
+  "YOUR_DHL_ACCOUNT_NUMBER",
+  "CARRIER_NAME" //-> optional will be DHL by default
 )
 ```
 
