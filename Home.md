@@ -12,7 +12,7 @@ To fulfill this mission this library focus on proposing a united API in front of
 -  [[Getting Started]]
 -  **Mappers** 
    -  [[DHL]]
-   -  [[Fedex]]
+   -  [[FeDex]]
 
 
 ## Contributing
