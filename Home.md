@@ -1,9 +1,9 @@
-## Open Mappers
+## OpenShip
 
 Most of the majors shipping carriers offer the possibility to create in-house integrated solutions
 using their API. That is quite convenient, however, the integration task can be quite consuming in term of resources (time and effort).
 
-Open mappers is an open source library with the mission of making such tasks the easiest possible for developers. 
+OpenShip is an open source library with the mission of making such tasks the easiest possible for developers. 
 
 To fulfill this mission this library focus on proposing a united API in front of specifics carrier's API.
 
