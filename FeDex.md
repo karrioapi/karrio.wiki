@@ -9,7 +9,8 @@ fedexClient = FedexClient(
   "FEDEX_USER_KEY",
   "FEDEX_PASSWORD",
   "FEDEX_ACCOUNT_NUMBER",
-  "FEDEX_METER_NUMBER"
+  "FEDEX_METER_NUMBER",
+  "CARRIER_NAME"              # optional will be FeDex by default
 )
 ```
 
